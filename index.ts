@@ -1,4 +1,4 @@
-import { fetchProductCatalog, fetchProductReviews, fetchSalesReport } from "./apiSimulator";
+import { fetchProductCatalog, fetchProductReviews, fetchSalesReport } from "./apiSimulator.js";
 
 export interface Product {
     id: number; 
@@ -51,17 +51,19 @@ export const salesData: Report = {
     averagePrice: 51.99
 }
 
+
+
 fetchProductCatalog()
-    .then((products) => {
-        console.log("Product Details: ", products);
-        return fetchProductReviews(products[0].id);        
+    .then((product1) => {
+        console.log("Product Details: ", product1);
+        return fetchProductReviews(product1.id);        
     })
-    .then((reviews) => {
-        console.log("Product Reviews: ", reviews);
+    .then((review1) => {
+        console.log("Product Reviews: ", review1);
         return fetchSalesReport();
     })
-    .then((salesReport) => {
-        console.log("Sales Report: ", salesReport)
+    .then((salesData) => {
+        console.log("Sales Report: ", salesData)
     })
     .catch((e) => {
         console.error("Error", e)

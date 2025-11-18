@@ -2,14 +2,14 @@ import {product1, product2, review1, review2, salesData} from "./index.js"
 import type {Product, Review} from "./index.js"
 
 
-const productArray: Product[] = [product1, product2];
-const reviewArray: Review[] = [review1, review2];
+// const productArray: Product[] = [product1, product2];
+// const reviewArray: Review[] = [review1, review2];
 
-export const fetchProductCatalog = (): Promise<Product[]> => {
+export const fetchProductCatalog = (): Promise<Product> => {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
             if (Math.random() < 0.8) {
-                resolve(productArray);
+                resolve(product1);
             } else {
                 reject("Failed to fetch product catalog");
             }
@@ -17,13 +17,13 @@ export const fetchProductCatalog = (): Promise<Product[]> => {
     });
 };
 
-export const fetchProductReviews = (productId: number): Promise<Review[]> => {
+export const fetchProductReviews = (productId: number): Promise<Review> => {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
             if (Math.random() < 0.8) {
-                resolve(reviewArray);
+                resolve(review1);
             } else {
-                reject(`Failed to fetch reviews for product ID ${productId}`);
+                reject(`Failed to fetch reviews for product`);
             }
         }, 1000);
     })
