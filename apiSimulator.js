@@ -1,4 +1,4 @@
-import { product1, product2, review1, review2, products, salesData } from "./index.js";
+import { product1, product2, review1, review2, products, reviews, salesData } from "./index.js";
 // const productArray: Product[] = [product1, product2];
 // const reviewArray: Review[] = [review1, review2];
 export const fetchProductCatalog = () => {
@@ -17,16 +17,12 @@ export const fetchProductReviews = (productId) => {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
             if (Math.random() < 0.8) {
-                if (productId === 1) {
-                    resolve(review1);
-                }
-                else
-                    resolve(review2);
+                resolve(reviews);
             }
             else {
-                reject(`Failed to fetch reviews for product`);
+                reject(`Failed to fetch reviews for product ID ${productId}`);
             }
-        }, 1000);
+        }, 1500);
     });
 };
 export const fetchSalesReport = () => {

@@ -30,6 +30,18 @@ export const salesData = {
     unitsSold: 25265,
     averagePrice: 51.99
 };
+class NetworkError extends Error {
+    constructor(message) {
+        super(message);
+        this.name = "Network Error";
+    }
+}
+class DataError extends Error {
+    constructor(message) {
+        super(message);
+        this.name = "Data Error";
+    }
+}
 fetchProductCatalog()
     .then((products) => {
     console.log("Product Details: ", products[0]);
@@ -38,13 +50,22 @@ fetchProductCatalog()
     return fetchProductReviews(products[index].id);
 })
     .then((reviews) => {
-    console.log("Product Reviews: ", reviews);
+    console.log("Product Reviews: ", reviews[0]);
+    console.log("Product Reviews: ", reviews[1]);
     return fetchSalesReport();
 })
     .then((salesData) => {
     console.log("Sales Report: ", salesData);
 })
     .catch((e) => {
-    console.error("Error", e);
-});
+    if (e instanceof NetworkError) {
+        console.error("Error", e.message);
+    }
+    else if (e instanceof DataError) {
+        console.error("Error", e.message);
+    }
+    else
+        console.error("Error", e);
+})
+    .finally(() => console.log("Operation completed."));
 //# sourceMappingURL=index.js.map
