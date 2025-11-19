@@ -1,11 +1,11 @@
-import { product1, product2, review1, review2, salesData } from "./index.js";
+import { product1, product2, review1, review2, products, salesData } from "./index.js";
 // const productArray: Product[] = [product1, product2];
 // const reviewArray: Review[] = [review1, review2];
 export const fetchProductCatalog = () => {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
             if (Math.random() < 0.8) {
-                resolve(product1);
+                resolve(products);
             }
             else {
                 reject("Failed to fetch product catalog");
@@ -17,7 +17,11 @@ export const fetchProductReviews = (productId) => {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
             if (Math.random() < 0.8) {
-                resolve(review1);
+                if (productId === 1) {
+                    resolve(review1);
+                }
+                else
+                    resolve(review2);
             }
             else {
                 reject(`Failed to fetch reviews for product`);

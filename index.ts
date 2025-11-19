@@ -45,25 +45,28 @@ export const review2: Review = {
     ]
 }
 
+export const products: Product[] = [product1, product2];
+export const reviews: Review[] = [review1, review2];
+
 export const salesData: Report = {
     totalSales: 16325,
     unitsSold: 25265,
     averagePrice: 51.99
 }
 
-
-
 fetchProductCatalog()
-    .then((product1) => {
-        console.log("Product Details: ", product1);
-        return fetchProductReviews(product1.id);        
+    .then((products) => {
+        console.log("Product Details: ", products[0]);
+        console.log("Product Details: ", products[1]);
+        const index = Math.floor(Math.random() * 2);
+        return fetchProductReviews(products[index]!.id);        
     })
-    .then((review1) => {
-        console.log("Product Reviews: ", review1);
+    .then((reviews) => {
+        console.log("Product Reviews: ", reviews);
         return fetchSalesReport();
     })
     .then((salesData) => {
-        console.log("Sales Report: ", salesData)
+        console.log("Sales Report: ", salesData);
     })
     .catch((e) => {
         console.error("Error", e)
